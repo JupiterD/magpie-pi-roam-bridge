@@ -5,7 +5,7 @@
   "author": "JupiterD (https://github.com/JupiterD)",
   "license": "MIT",
   "type": "module",
-  "description": "Sync models, AGENTS.md, Skills and MCP servers from Magpie to Pi Roam. Automatically select Anthropic Messages, OpenAI Responses or Chat Completions per model.",
+  "description": "Sync models, global instructions, Skills, and MCP servers from Magpie to Pi Roam. The bridge selects the API protocol for each model and syncs context limits, reasoning levels, and cache pricing.",
   "keywords": [
     "magpie",
     "magpie-plugin",
@@ -26,8 +26,8 @@
     "name": "Bridge for Pi Roam",
     "agent": "./pi-roam.agent.js",
     "summary": {
-      "zh": "在 Magpie 统一管理 Pi Roam 的模型、全局指令、Skills 和 MCP 服务。按模型自动选择 Anthropic Messages、OpenAI Responses 或 Chat Completions，保留推理档位、上下文和缓存价格。",
-      "en": "Sync models, AGENTS.md, Skills and MCP servers from Magpie to Pi Roam. Automatically select Anthropic Messages, OpenAI Responses or Chat Completions per model."
+      "zh": "从 Magpie 同步模型、全局指令、Skills 和 MCP 服务到 Pi Roam。自动为每个模型选择 API 协议，并同步上下文长度、推理档位和缓存价格。",
+      "en": "Sync models, global instructions, Skills, and MCP servers from Magpie to Pi Roam. The bridge selects the API protocol for each model and syncs context limits, reasoning levels, and cache pricing."
     },
     "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAD8klEQVR42u3dsU7VUBzH8V8NgzOdCSyGSUdjwnX1BZiciTsursQnkBdgZuIFXL0mhhEXjQvEucxu+ATegrW25/TzWREvt4Vv/s05vW0yc9t7q7tAoW6v182cf75HThEslwCAAAACAAgAIACAAAC1aqzjQxa7j8AEAC4BAAEABAAQAEAAAAEAYh9ArPNDKtknYAIAlwCAAAACAAgAIACAAABZ3D4A6/yQavcJmADAJQAgAIAAAAIACAAgAEB1thyCsnVnO5O+fnv000kwAQACAAgAIACAAAACAAgAMB+N+/1jnT/2CZgAAAEABAAQAEAAAAEABACIzwMoQvfpeND3ty9P/ZY4/yYAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQDiuQAP033Y3/wP1r+GvcDq8cYvt2+/ey7AhM8FqP38mwAAAQAEABAAQAAAAQAEAIjnAlSlbx196n0CY6/zYwIABAAQAEAAAAEABAAQACBVfR5A3/3effdjd4e7g16/vbgZ9efD+TcBAAIACAAgAIAAAAIACAAQnweQpaxjL/34YAIABAAQAEAAAAEABAAQACBF7QMofZ289370nvdX+z6Boev8tZ//qd+fCQBcAgACAAgAIACAAAACAMQ+AB7kx+Xmrz95nkXfL993fDABAAIACAAgAIAAAAIACACQWe0D8Ln4GfV+8tLf35fX+87vhH8fJgBwCQAIACAAgAAAAgAIABD7AEhJ6+gvzoetI4/9/2MCAAQAEABAAAABAAQAEAAgRe0DWPr9/jDnvw8TALgEAAQAEABAAAABAAQAqE6zvbe6G/MFuq9njjL8pfbpkQkAEABAAAABAAQAEABAAAABAAQAEABAAAABAAQAEAAQACCeCzCGb2/eOcpgAgAEABAAQAAAAQAEABAAIHU8F2Bq3eHuoO9vL278ljj/JgBAAAABAAQAEABAAAABAGIfwP/RvX826eu3J1d+i5x/EwAgAIAAAAIACAAgAIAAALEPADABAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACADwB1tz/wEPPp4WfYA/vzqu+vjU/v7mfnxMAIAAAAIACAAgAIAAAAIAxHMBABMAIAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAMDcNX3/wOcFpOjPrfdcgmW7vV43JgBAAAABAAQAEAAQAEAAgNgHEPsAIPYBAC4BAAEABAAQAEAAAAEAUt8+gNgnACl1nd8EAAgAIACAAAACAAIACAAQ+wD+MfsEIJOt85sAAAEABAAQAEAAQAAAAQBiH8DM2EdArOObAAABAAQAEABAAAABAAQAuK/fdbSx21PT6QQAAAAASUVORK5CYII="
   },

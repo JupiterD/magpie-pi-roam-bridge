@@ -10,7 +10,7 @@ export const agent = {
   dir: server,
   config: `${server}/models.json`,
   merge: ["providers"],
-  notice: "在 Pi Roam 中选择模型。请勿同时启用多个使用 Agent ID pi-roam 的插件，否则会发生冲突。",
+  notice: "在 Pi Roam 中选择模型。Agent ID 为 pi-roam 的插件只能同时启用一个。\nChoose a model in Pi Roam. Enable only one plugin with the agent ID pi-roam at a time.",
   library: {
     instructions: `${machine}/AGENTS.md`,
     skills: `${machine}/skills`,
