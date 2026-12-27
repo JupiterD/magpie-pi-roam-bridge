@@ -7,55 +7,24 @@
 
 [English](README.md) · **简体中文**
 
-**通过这款第三方插件，在 [Magpie](https://github.com/yetone/magpie) 管理 Pi Roam 的模型、全局指令、Skills 和 MCP 服务。** 在 Pi Roam 里照常选模型、开会话。
-
-| 在 Magpie 里做什么 | Pi Roam 会得到什么 |
-| --- | --- |
-| 勾选可见模型 | 按模型配置上下文、输出上限、图片输入、推理档位、输入输出和缓存价格 |
-| 同时使用 Claude、GPT 和兼容模型 | 根据可用端点选择 Anthropic Messages、OpenAI Responses 或 Chat Completions，无需手改每个模型的协议 |
-| 在资源库分配全局指令和 Skills | 将指令写入 `AGENTS.md`，为 Pi Roam 单独分配 Skills，也可使用共享目录 |
-| 在资源库分配 MCP 服务 | 写入机器全局 `mcp.json`，由 Pi Roam 加载工具 |
+在 [Magpie](https://github.com/yetone/magpie) 的 **Pi Roam Library** 中分配全局指令、Skills 和 MCP 服务。模型由内置的 **Pi Roam** 管理，Bridge 不读写 `models.json`。
 
 ## 安装与使用
 
-先在本机启动一次 Pi Roam，使用 `default` Server。
+1. 先启动一次 Pi Roam。在 Magpie 插件市场搜索 **Bridge for Pi Roam**，或从 GitHub 安装。
 
-在 Magpie 插件市场搜索 `Bridge for Pi Roam`，或从 GitHub 安装。
+   ```sh
+   # 改动 安装 Bridge for Pi Roam
+   magpie plugin add github:JupiterD/magpie-pi-roam-bridge
+   ```
 
-```sh
-# 改动：从 GitHub 安装 Bridge for Pi Roam
-magpie plugin add github:JupiterD/magpie-pi-roam-bridge
-```
+2. 在 Magpie Library 中将资源分配给 **Pi Roam Library**。无需连接模型。手动点击这个条目的连接按钮只会在 `~/.config/pi/magpie-library.json` 写入 `enabled` 标记。
+3. 需要管理模型时，在 Agents 中连接 **Pi Roam**。请使用已内置 Pi Roam 的 Magpie 版本（已在 0.1.7864 核对）。
 
-> 请勿同时启用多个使用 Agent ID `pi-roam` 的插件，否则会发生冲突。
+**从旧版升级时**，Library 的目标 ID 已从 `pi-roam` 改为 `pi-roam-library`。请将原有资源重新分配给新目标，并检查内置 Pi Roam 的连接状态。旧文件仍在不代表同步已生效。
 
-1. 在 Magpie 的 Agents 页面连接 **Pi Roam**，勾选要使用的模型。
-2. 在 Magpie 资源库中按需分配全局指令、Skills 和 MCP 服务。只用模型时可跳过这一步。
-3. 回到 Pi Roam，在 `magpie` 供应商下选择模型。
+## 本机共享配置
 
-模型协议和推理档位取决于 Magpie 提供的模型信息。默认模型由 Pi Roam 管理。
-
-**数据流向**　通过 `magpie` 供应商发出的请求经过 Magpie Gateway。Magpie 可能在本地保存请求内容、模型回复和用量记录。插件本身不读取 Pi Roam 的历史会话。
-
-## 配置位置
-
-插件使用本机 `default` Server 的默认配置目录，模型配置只管理 `providers.magpie`。Windows、Linux 按 Pi Roam 的路径规则适配，暂未实机验证。
-
-| 系统 | 模型文件 | AGENTS.md、skills/ 和 mcp.json 所在目录 |
-| --- | --- | --- |
-| Windows | `%USERPROFILE%\.config\pi\server\default\models.json` | `%USERPROFILE%\.config\pi` |
-| Linux 和 macOS | `~/.config/pi/server/default/models.json` | `~/.config/pi` |
-
-插件不会自动识别 Linux 上自定义的 `XDG_CONFIG_HOME`。
-
-## 资源库
-
-- **全局指令**只更新 `AGENTS.md` 中由 Magpie 管理的区段。
-- **Skills** 可分配到 Pi Roam 专属目录，也可放在 `~/.agents/skills/` 供多个 Agent 共享。
-- **MCP 服务**写入机器全局的 `mcp.json`，支持 stdio 和 Streamable HTTP。插件不会修改项目或 Server 的 MCP 配置。
-
-> 💡 推荐搭配 [MCP Better](https://github.com/JupiterD/pi-roam-mcp-better) 使用。它兼容 Magpie 导出的 Claude Code 格式 MCP 配置，支持 stdio、Streamable HTTP、SSE、自定义请求头和环境变量。安装前请先禁用 Pi Roam 内置的 **MCP servers** 插件。
-
-## 致谢
-
-模型配置逻辑参考并移植了 [Magpie](https://github.com/yetone/magpie) 的部分实现。本项目独立维护，与 Magpie 和 Earendil 官方无隶属关系。
+- 全局指令只更新 `~/.config/pi/AGENTS.md` 中由 Magpie 管理的部分。
+- Skills 写入 `~/.config/pi/skills/`，也可通过 `~/.agents/skills/` 与其他 Agent 共享。
+- MCP 服务按 Claude Code 的 `mcpServers` 格式写入 `~/.config/pi/mcp.json`。使用 [MCP Better](https://github.com/JupiterD/pi-roam-mcp-better) 加载时，请先停用 Pi Roam 内置的 **MCP servers** 插件（`pi.mcp`）。
